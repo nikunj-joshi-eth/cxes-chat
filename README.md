@@ -60,15 +60,17 @@ cd cxes-chat
 
 # 1. server
 cd server
-cp .env.example .env          # edit JWT_SECRET before production
-npm install
+export JWT_SECRET=$(node -p "require('node:crypto').randomBytes(32).toString('hex')")
+npm ci
 npm run dev                   # http://localhost:4000
 
-# 2. client (new terminal)
-cd ../client
-npm install
+# 2. client (new terminal from the repository root)
+cd client
+npm ci
 npm run dev                   # http://localhost:5173
 ```
+
+In PowerShell, replace the export line with `$env:JWT_SECRET = node -p "require('node:crypto').randomBytes(32).toString('hex')"`. The server reads process variables and does not automatically load .env. Use a stable secret from your deployment environment outside local development.
 
 Open two browser windows, register two users, and watch messages, presence, and typing indicators sync live in `general`.
 

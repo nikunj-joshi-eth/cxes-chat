@@ -9,3 +9,6 @@ build/
 *.db-journal
 .DS_Store
 coverage/
+*.db-wal
+*.db-shm
+*.tsbuildinfo
